@@ -1,0 +1,322 @@
+# scmJS documentation
+
+> scmJS is a free, open source map editor for StarCraft and StarCraft: Brood War, including StarCraft: Remastered. It runs in the browser at https://scmjs.dev/editor/ and as a desktop app for Windows, macOS and Linux, and opens and saves .scm, .scx and .chk maps.
+
+These pages cover the editor, TrigScript (triggers written as TypeScript), the scmjs command line, its MCP server for AI tools, the map file format and the plugin API.
+
+## Installing
+
+- [Installing](https://docs.scmjs.dev/installing/): Running the editor in the browser, as a desktop app or in a container, and giving it the game's graphics from your StarCraft folder.
+- [In the browser](https://docs.scmjs.dev/installing/in-the-browser/): scmjs.dev/editor is the newest numbered release. There is nothing to install. Your maps stay on your own disk, and nothing about them is sent anywhere unless you use a network feature,…
+- [The desktop app](https://docs.scmjs.dev/installing/the-desktop-app/): The releases page has the installers. These links always point at the newest numbered release: The app looks for a StarCraft installation on its own, registers .scm, .scx and .chk so a…
+- [In a container](https://docs.scmjs.dev/installing/in-a-container/): The editor can also run from a container, for a server on your own network or to run it locally: then open http://localhost:8080.
+- [On the command line](https://docs.scmjs.dev/installing/on-the-command-line/): scmjs is scmJS in a terminal: it reads, checks, changes and shares maps and replays without the editor's window.
+- [The graphics](https://docs.scmjs.dev/installing/the-graphics/): The editor draws terrain and units with graphics out of StarCraft's own files. Blizzard's data is not redistributable and none of it ships with the editor, so on first use the Game Data…
+- [From source](https://docs.scmjs.dev/installing/from-source/): Building the editor yourself needs Node.js 22.18 or newer and git: A source build gets its graphics from npm run extract (see Extracting for a source build) or from Help ▸ Game Data……
+
+## User guide
+
+- [User guide](https://docs.scmjs.dev/guide/): How to use the editor: a first map, then each layer and dialog — terrain, units, triggers, settings, testing and saving — replays, plugins, and editing a map together.
+- [Getting started](https://docs.scmjs.dev/guide/getting-started/): There are three ways to run scmJS, each covered in Installing: In the browser at scmjs.dev/editor. There is nothing to install, and your maps stay on your own disk.
+- [The editor window](https://docs.scmjs.dev/guide/the-editor-window/): The window has nine parts, numbered in the picture below. 1. Menu bar. Every command is here, with its shortcut beside it.
+- [Classic or Remastered graphics](https://docs.scmjs.dev/guide/classic-or-remastered-graphics/): The editor can draw a map with the classic graphics or with StarCraft: Remastered's. View ▸ Remastered Graphics switches between them at any time, for the terrain, the units and the…
+- [Your first map](https://docs.scmjs.dev/guide/your-first-map/): This section walks through a small melee map from start to finish. Everything here is covered in more depth in the sections that follow.
+- [Coming from SCMDraft 2](https://docs.scmjs.dev/guide/coming-from-scmdraft-2/): Most of what you know from SCMDraft 2 applies here. This section covers what carries over, what is in a different place, and what to check before you move a map you care about.
+- [Terrain](https://docs.scmjs.dev/guide/terrain/): The Terrain layer's palette has six tabs. Five are brushes, and the sixth protects what they have laid: Drag to paint.
+- [Mod terrain](https://docs.scmjs.dev/guide/mod-terrain/): A mod's tileset can hold ground and pictures the game never had. This section covers how to lay them. It applies only while a mod's data set is in use (Data sets made from a mod says how…
+- [Doodads](https://docs.scmjs.dev/guide/doodads/): Doodads are the trees, rocks, ruins, ramps and bridges of a map: pieces of terrain that come with their own tiles and, sometimes, a sprite drawn over them.
+- [Units](https://docs.scmjs.dev/guide/units/): The Units layer places everything the game has a unit for: the three races' units and buildings, heroes, critters, resources, start locations, beacons and powerups.
+- [Sprites](https://docs.scmjs.dev/guide/sprites/): There are two kinds of sprite. Pure sprites are a graphic drawn where it stands with no unit behind it: tree canopies, markers, glows.
+- [Locations](https://docs.scmjs.dev/guide/locations/): Locations are the rectangles that triggers refer to, as in "bring a unit to Beacon" or "create a unit at Spawn".
+- [Fog of war](https://docs.scmjs.dev/guide/fog-of-war/): The fog of war decides which tiles a player starts the game unable to see. Every player has their own. On a new map every tile is fogged for every player, and the editor draws it that…
+- [Cut, copy and paste](https://docs.scmjs.dev/guide/cut-copy-and-paste/): To copy part of a map, drag on it with the Cut / Copy / Paste layer active (C) to mark a rectangle, then Ctrl+C or Ctrl+X.
+- [Triggers](https://docs.scmjs.dev/guide/triggers/): Triggers turn a map into a scenario: when these conditions hold, for these players, do these actions. A Use Map Settings map is built from them.
+- [TrigScript](https://docs.scmjs.dev/guide/trigscript/): TrigScript writes triggers as code: TypeScript files kept inside the map. It is a plugin that is on by default, and Triggers ▸ TrigScript… opens it once a map is open.
+- [Scenario settings](https://docs.scmjs.dev/guide/scenario-settings/): The Scenario menu holds the map's own tables. Nothing in a dialog changes the map until OK or Apply, and what an OK or Apply wrote is one undo step:
+- [Checking, testing and saving](https://docs.scmjs.dev/guide/checking-testing-and-saving/): Before a map is played, it can be checked for common mistakes, tried in the game, and saved in the form you want to release.
+- [Replays](https://docs.scmjs.dev/guide/replays/): The editor opens StarCraft replays (.rep files) and shows, on the map the game was played on, what the players did:
+- [Plugins](https://docs.scmjs.dev/guide/plugins/): Plugins add tools to the editor, and several of the tools in this guide are plugins. Most come installed and on; a few more are a click away in Plugins ▸ Browse Plugins….
+- [Your scmjs.dev account](https://docs.scmjs.dev/guide/your-scmjsdev-account/): scmjs.dev is the project's own service. An account there does two things for the editor: it keeps maps for you, with a history of revisions and links that give anyone a copy; it lets you…
+- [Editing a map together](https://docs.scmjs.dev/guide/editing-a-map-together/): Several people can work on one map at the same time, each in their own editor. One of them shares the map they have open and sends the others a link; whoever opens it gets the map in…
+- [The AI](https://docs.scmjs.dev/guide/the-ai/): Tools ▸ AI holds an assistant that reads and edits the open map with you, and tools that lay out maps, write triggers, names and briefings, review a map and rewrite its strings.
+- [Keyboard and preferences](https://docs.scmjs.dev/guide/keyboard-and-preferences/): Press F1 for a list of every shortcut. These are the ones the editor starts with; any of the commands can be given other keys on Preferences ▸ Hotkeys:
+- [When something goes wrong](https://docs.scmjs.dev/guide/when-something-goes-wrong/): If the editor does something strange, the debug console shows what happened, Copy Bug Report puts it on the clipboard, and Report an Issue sends it to the project.
+- [What it does not do](https://docs.scmjs.dev/guide/what-it-does-not-do/): This section lists what the editor does not do, and the limits worth knowing before you rely on a feature. Undo takes back what a dialog's OK or Apply wrote, as one step.
+
+## TrigScript
+
+- [TrigScript](https://docs.scmjs.dev/trigscript/): Triggers written as TypeScript: a quick start, triggers made by code, programs that run in StarCraft: Remastered, testing, the workspace and the reference.
+- [Quick start](https://docs.scmjs.dev/trigscript/quick-start/): This makes a map where Player 1 wins by walking a Marine onto a marked spot. 1. Open a map, or make one with File ▸ New (Ctrl+N).
+- [Writing triggers](https://docs.scmjs.dev/trigscript/writing-triggers/): A trigger is one call: trigger(players, conditions, actions, options?) records one trigger: players is one player or a list of them.
+- [Examples of triggers](https://docs.scmjs.dev/trigscript/examples-of-triggers/): Each of these is a complete main.ts, and each plays on every version of the game. They assume a map with locations named Beacon, Spawn, Base, Hill and Shop.
+- [Programs](https://docs.scmjs.dev/trigscript/programs/): Everything inside program(() => { … }) runs in the game: A map with a program needs StarCraft: Remastered. The programs are built into the map when it is saved or tested (see Saving and…
+- [Examples of programs](https://docs.scmjs.dev/trigscript/examples-of-programs/): Each of these is a complete main.ts for a map that needs StarCraft: Remastered. Like the trigger examples, they assume locations named Beacon, Spawn, Base, Hill and Shop.
+- [Showcase](https://docs.scmjs.dev/trigscript/showcase/): Maps made with TrigScript, each with its whole script and a recording of it played in StarCraft: Remastered. Watch it on YouTube.
+- [Coming from eudplib](https://docs.scmjs.dev/trigscript/coming-from-eudplib/): This page is for map makers who already write EUD maps with eudplib, in Python or in epScript, and build them with euddraft.
+- [Testing and Simulate](https://docs.scmjs.dev/trigscript/testing-and-simulate/): TrigScript can run a script without starting the game, in a simulator built into the editor. Simulate shows what the script does in its first twenty seconds.
+- [The workspace](https://docs.scmjs.dev/trigscript/the-workspace/): This part covers the TrigScript window, the panel beside the map, and what happens to the script when the map is saved.
+- [Reference](https://docs.scmjs.dev/trigscript/reference/): not() flips a comparison or a switch test, and turns always() into never(). StarEdit's labels work too. displayText(text) always displays; displayText(text, false) follows the player's…
+- [Troubleshooting](https://docs.scmjs.dev/trigscript/troubleshooting/): The TrigScript window stays on "Loading the editor…". The first time it opens, it downloads the code editor and TypeScript from jsDelivr, so it needs an internet connection once.
+
+## TrigScript language
+
+- [TrigScript language](https://docs.scmjs.dev/trigscript-language/): What a program can say: numbers, arrays, maps, functions, classes, errors, tasks, units, events, input, text, sounds and libraries, and where it differs from TypeScript.
+- [TrigScript beside TypeScript](https://docs.scmjs.dev/trigscript-language/trigscript-beside-typescript/): The table is about the inside of a program. Same means it is written and behaves as in TypeScript. Where it differs, the table says how.
+- [The script and the program](https://docs.scmjs.dev/trigscript-language/the-script-and-the-program/): A program sits inside a script, and the two run at different times. The script runs once, in the editor, when it is applied.
+- [Variables and numbers](https://docs.scmjs.dev/trigscript-language/variables-and-numbers/): Variables hold numbers, booleans, texts, units and players. let p = { lives: 3, gold: 0, alive: true } is a record:
+- [Arrays](https://docs.scmjs.dev/trigscript-language/arrays/): Arrays hold numbers, booleans, texts, units, records, instances of a class, functions or other arrays. let hp = [10, 20, 30], let xs = [a, a 2, 0], let lives:
+- [Tables, maps and sets](https://docs.scmjs.dev/trigscript-language/tables-maps-and-sets/): A list the script made is a table a program can look things up in. const price = [50, 100, 150] above the program and price[level] inside it is in the map once, however often it is read,…
+- [Control flow](https://docs.scmjs.dev/trigscript-language/control-flow/): if/else, while, do, for, switch, break, continue, labels and c ? a : b all work. switch over a number or a text tests its cases in order and falls through without break, as in TypeScript.
+- [Functions](https://docs.scmjs.dev/trigscript-language/functions/): Arguments pass by value, as in TypeScript. A function may return a number, a boolean, a text, a unit, a record, a tuple or an array, and an instance under the rule in Classes.
+- [Classes](https://docs.scmjs.dev/trigscript-language/classes/): Classes are TypeScript's, declared inside the program or at the top of any of the script's files. A method is a function that is handed the instance, so everything on Functions holds for…
+- [Errors](https://docs.scmjs.dev/trigscript-language/errors/): try, catch, finally and throw work as in TypeScript. throw takes a new Error(…), a RangeError, a TypeError, a class that extends one of them, or what a catch took (throw e).
+- [Waiting and tasks](https://docs.scmjs.dev/trigscript-language/waiting-and-tasks/): A program runs every frame, from where it left off. Its body runs until it reaches a sleep(), an await or its end, all within one frame, and carries on from there later.
+- [Owners and per-player programs](https://docs.scmjs.dev/trigscript-language/owners-and-per-player-programs/): A program runs for its owner, as a trigger would: as that player, and only while that player is in the game. CurrentPlayer means that player.
+- [Reading the game](https://docs.scmjs.dev/trigscript-language/reading-the-game/): Every quantity a condition compares is also a value. Leave the comparison and the amount out of the call, and it is a read, a number like any other:
+- [Units](https://docs.scmjs.dev/trigscript-language/units/): The units on the map are objects. A Unit is one of the game's units as it is right now. The entries of units. are UnitTypes, and u.type is one.
+- [Events](https://docs.scmjs.dev/trigscript-language/events/): on. runs a function each time something happens to a unit*, from the frame it is written on. const t = on.died(…) gives back a task, and t.cancel() stops listening.
+- [The game's tables and memory](https://docs.scmjs.dev/trigscript-language/the-games-tables-and-memory/): stats() reaches the game's own tables: what a unit type costs, what a weapon does, a player's upgrades. A field reads as a number (or true or false) and takes = and +=.
+- [Keys, the mouse and chat](https://docs.scmjs.dev/trigscript-language/keys-the-mouse-and-chat/): What the players do is keyPressed, keyHeld, clicked, mouse and chatted. A press, a click and a typed line are true on the one frame they arrive, so a program looks for them in a loop…
+- [Text](https://docs.scmjs.dev/trigscript-language/text/): displayText and print take a template literal, or texts joined with +, with the program's numbers in it, name(p) and color(p):
+- [Sounds and imported files](https://docs.scmjs.dev/trigscript-language/sounds-and-imported-files/): playWav(sound, 0) plays a sound: one of the game's own files by its path, one of the map's sounds by its name (sounds.Name, from the Sound Editor's list), or a clip the script makes when…
+- [Libraries](https://docs.scmjs.dev/trigscript-language/libraries/): TrigScript comes with eleven modules written for programs, imported as "trigscript/ ". The TrigScript library guide has a page for each, with an example and everything it holds.
+- [What a program does not have](https://docs.scmjs.dev/trigscript-language/what-a-program-does-not-have/): Outside program() the script is all of TypeScript, since it runs in the editor. Inside one, these cannot become something the game does.
+
+## TrigScript library
+
+- [TrigScript library](https://docs.scmjs.dev/trigscript-library/): The modules that come with TrigScript: maths, chance, timers, signals, menus and dialogs, cutscenes, the fog as a picture, pixel screens and music, with an example of each.
+- [Math](https://docs.scmjs.dev/trigscript-library/math/): trigscript/math is for things that move: a value that follows another, a glide from one place to another that slows at the end, the distance and the angle between two points.
+- [Random](https://docs.scmjs.dev/trigscript-library/random/): trigscript/random is chance in the words a map maker uses: one time in four, a number from 1 to 3, one of a list.
+- [Timers](https://docs.scmjs.dev/trigscript-library/timers/): trigscript/timers handles time without a loop of your own: something every ten seconds, something once after three, a cooldown, a round's clock.
+- [Signals](https://docs.scmjs.dev/trigscript-library/signals/): A Signal is an event of your own. One part of a map says that something happened, such as a wave cleared, without knowing who listens:
+- [UI](https://docs.scmjs.dev/trigscript-library/ui/): trigscript/ui builds a player's text area out of pieces: a panel with a title, a meter, a menu chosen with the keyboard, a dialog typed out a character at a time.
+- [Cutscenes](https://docs.scmjs.dev/trigscript-library/cutscenes/): trigscript/cutscene acts out a scene: the camera looks, pans, follows a unit and shakes, units walk to their marks, and a portrait speaks a line.
+- [Fog](https://docs.scmjs.dev/trigscript-library/fog/): trigscript/fog draws pictures in the fog of war. The fog is a canvas that starts every frame dark: what a program lights this frame is what shows this frame.
+- [Screen](https://docs.scmjs.dev/trigscript-library/screen/): trigscript/screen is a grid of pixels shown on the map as units, so the minimap shows the picture: a game of Snake or Tetris played on the minimap, a score in big digits.
+- [Music](https://docs.scmjs.dev/trigscript-library/music/): trigscript/music plays music written as patterns: a note's name per step, held with -, rests with .. Everything is made when the script is built.
+- [Workers](https://docs.scmjs.dev/trigscript-library/workers/): trigscript/workers has two functions. autoMining() makes new workers start gathering by themselves. markIdleWorkers() puts a light above every worker that has nothing to do.
+- [Spells](https://docs.scmjs.dev/trigscript-library/spells/): trigscript/spells lets a Medic cast Restoration on its own. A unit hit by Lockdown or Plague near an idle Medic is restored without the player clicking anything.
+- [Libraries from other plugins](https://docs.scmjs.dev/trigscript-library/libraries-from-other-plugins/): A plugin can provide a library of its own: TrigScript modules a script imports by the library's name, as it imports the standard library by trigscript/….
+
+## Plugins
+
+- [Plugins](https://docs.scmjs.dev/plugins/): Installing plugins, writing your first one, the core concepts, putting things on screen, and a tour of the API.
+- [Using plugins](https://docs.scmjs.dev/plugins/using-plugins/): This part is for map makers: how to install and update plugins, and what you are trusting when you do. These plugins come with the editor and start on:
+- [Your first plugin](https://docs.scmjs.dev/plugins/your-first-plugin/): This part builds one small plugin from nothing to a published repository. The plugin is Base Check: it counts the mineral fields and geysers near each start location, lists them in a…
+- [Writing a plugin](https://docs.scmjs.dev/plugins/writing-a-plugin/): A plugin is one TypeScript or JavaScript file exporting an activate(api) function, next to a plugin.json, in a public repository.
+- [Core concepts](https://docs.scmjs.dev/plugins/core-concepts/): The rules on this page hold across the whole API. The rest of the guide refers back to them instead of repeating them.
+- [Recipes](https://docs.scmjs.dev/plugins/recipes/): Complete snippets for common jobs, each using several parts of the API together. Every one runs in the playground as written; in a plugin, the same lines go inside activate(api).
+- [Putting things on screen](https://docs.scmjs.dev/plugins/putting-things-on-screen/): Everything a plugin shows goes through api.ui, plus the menu, context-menu and hotkey groups. There is no UI framework:
+- [The API, group by group](https://docs.scmjs.dev/plugins/the-api-group-by-group/): This part covers what each group is for and the rules that matter when using it. Each section links to its page in the API reference, which has every call's signature, options and…
+- [Plugins to read](https://docs.scmjs.dev/plugins/plugins-to-read/): Each plugin is its own repository with a README, built against the same API. Read the one closest to what you are writing.
+
+## Command line
+
+- [Command line](https://docs.scmjs.dev/cli/): scmjs in a terminal: looking inside maps, making and changing them, maps in git and CI, a map's triggers run and tested in the game, replays, sharing, bots, plugins and AI tools, and every command on one page.
+- [Getting started](https://docs.scmjs.dev/cli/getting-started/): There are three ways to install scmjs. Each gives you the same command at the same version, so pick the one that suits your computer:
+- [Your setup](https://docs.scmjs.dev/cli/your-setup/): This part covers what a few commands need beyond scmjs itself, and how to keep scmjs up to date. Each release has scmjs as a single program with Node inside it:
+- [Looking inside a map](https://docs.scmjs.dev/cli/looking-inside-a-map/): These commands read a map and change nothing. scmjs map info (or scmjs info) prints a map's summary: its size, tileset and version, the players, units, resources, triggers and strings,…
+- [Making a map](https://docs.scmjs.dev/cli/making-a-map/): scmjs map new ridge.scx writes the map File ▸ New makes: flat ground, eight open slots and nothing else, 128 × 128 Badlands unless you say otherwise.
+- [Changing a map](https://docs.scmjs.dev/cli/changing-a-map/): Each command here writes the map back over itself, or to another file with --out other.scx, and keeps everything else in the file as it was:
+- [Maps in git](https://docs.scmjs.dev/cli/maps-in-git/): A map file is binary, so git on its own can only say that it changed, and cannot merge two changes to it. scmjs gives git a way to read maps as text and to merge them part by part, and…
+- [Triggers in the game](https://docs.scmjs.dev/cli/triggers-in-the-game/): These commands start the map in the game itself, the engine of the play page, with the game's files from your copy of StarCraft (what they need).
+- [Melee maps: layout and balance](https://docs.scmjs.dev/cli/melee-maps-layout-and-balance/): Three commands say whether a melee map is fair to every start, from the quickest to the most thorough: scmjs map generate makes a map to try them on (A melee map from a seed), and scmjs…
+- [Replays](https://docs.scmjs.dev/cli/replays/): scmjs replay reads replays from any version, from 1.16 to Remastered. To see which of the map's triggers fired in a replay, and when, see Triggers in a replay's game.
+- [Mods](https://docs.scmjs.dev/cli/mods/): A mod is the game with other data: other tables, animation scripts, pictures, sounds, strings and AI. scmjs mod reads a mod as its makers ship it (a folder, an .mpq, a self-executing…
+- [Sharing from the terminal](https://docs.scmjs.dev/cli/sharing-from-the-terminal/): These commands use your scmjs.dev account. Besides them, only a command given a scmjs.dev link in place of a file talks to scmjs.dev, and it needs no account.
+- [Bots](https://docs.scmjs.dev/cli/bots/): scmjs bot builds a BWAPI 4.4.0 bot, the C++ AI modules of the bot tournaments, into one .scmbot file, and plays it.
+- [AI tools](https://docs.scmjs.dev/cli/ai-tools/): scmjs mcp gives an AI tool on your computer, such as Claude Code, Cursor or Claude Desktop, the commands of this guide as tools.
+- [For developers](https://docs.scmjs.dev/cli/for-developers/): scmjs plugin new "Base Check" writes a plugin to start from in plugin-base-check/: its manifest, a plugin.ts that adds a Tools menu item, the Korean catalogue and the test that keeps it…
+- [Command reference](https://docs.scmjs.dev/cli/command-reference/): Every command, with a link to where this guide describes it. scmjs --help gives its options.
+- [In the source](https://docs.scmjs.dev/cli/in-the-source/): For developers. The command is built from the editor's own code into a single file. Run it from a clone with npm run cli -- , or build it with npm run build:cli.
+
+## AI tools
+
+- [AI tools](https://docs.scmjs.dev/ai-tools/): Claude Desktop, Claude Code, Cursor and other AI apps working on your maps through scmjs mcp: setting it up, what to ask, watching and undoing the changes in the open editor, when something goes wrong, and every tool.
+- [Getting started](https://docs.scmjs.dev/ai-tools/getting-started/): 1. Install Claude Desktop and sign in. 2. Download the scmJS extension for your computer: - Windows - Mac with Apple silicon (M1 or later) - Mac with an Intel processor On a Mac, Apple…
+- [What to ask](https://docs.scmjs.dev/ai-tools/what-to-ask/): Ask as you would ask a person who knows StarCraft maps. You do not need to name tools: the AI chooses which ones to use.
+- [Working in the editor](https://docs.scmjs.dev/ai-tools/working-in-the-editor/): Ask the AI to open the map in the editor, or link it yourself with scmjs map open --live. The map opens in the editor in your browser, and from then on the tools work on the map in front…
+- [When something goes wrong](https://docs.scmjs.dev/ai-tools/when-something-goes-wrong/): What you may see when the AI and scmJS are not working together, and what to do about each.
+- [Changing a map](https://docs.scmjs.dev/ai-tools/changing-a-map/): This part and the ones after it show exactly what the AI sends to scmJS and what it gets back. You do not need them to use the tools, but they help when you want to know why the AI did…
+- [Your scmjs.dev account](https://docs.scmjs.dev/ai-tools/your-scmjsdev-account/): The account tools are a set of their own, switched off at first: tick scmjs.dev account tools in the Claude Desktop extension's settings, or start the server with --tools account (or…
+- [The tools](https://docs.scmjs.dev/ai-tools/the-tools/): There are 64 tools in four sets. The map tools are always on. The other three sets are switched on in the Claude Desktop extension's settings, or with --tools after mcp (--tools…
+- [Your files and the game](https://docs.scmjs.dev/ai-tools/your-files-and-the-game/): This part covers what the tools may touch on your computer and on your account, and which of them need your copy of StarCraft.
+- [In the source](https://docs.scmjs.dev/ai-tools/in-the-source/): For developers. The tools are built on the command line's own functions, so a tool and its command give the same answer.
+
+## Bots
+
+- [Bots](https://docs.scmjs.dev/bots/): Computer players on the game's own engine, on the play page or from the command line: playing against one, writing one in JavaScript, bringing a BWAPI bot, bots for mods, and the reference.
+- [Playing against a bot](https://docs.scmjs.dev/bots/playing-against-a-bot/): On the play page a bot is chosen where a computer player is: in a computer's row of the setup screen. Open scmjs.dev/play.
+- [A first bot](https://docs.scmjs.dev/bots/a-first-bot/): A bot in JavaScript is one ES module. The game calls it every few frames with what its player can see, and it answers with orders.
+- [Running a bot](https://docs.scmjs.dev/bots/running-a-bot/): A bot's file plays in two places: on the play page against you, and from a terminal against the game's computer and other bots.
+- [Bringing a BWAPI bot](https://docs.scmjs.dev/bots/bringing-a-bwapi-bot/): BWAPI is the library the StarCraft bot tournaments are played with: a bot is C++ code that BWAPI calls every frame inside StarCraft 1.16.1.
+- [Bots for mods](https://docs.scmjs.dev/bots/bots-for-mods/): On the play page and under scmjs bot run --mod, a bot plays a mod as it plays the game. Its view and its tables are the mod's, read from the game when the match starts:
+- [How good the sample bots are](https://docs.scmjs.dev/bots/how-good-the-sample-bots-are/): Vanta and Starter, two of the play page's own bots, played against the game's own computer as each race against each race, on Boxer, Challenger, Astral Balance, Lost Civilization and…
+- [What is not there yet](https://docs.scmjs.dev/bots/what-is-not-there-yet/): These are the things a bot cannot do here yet, listed so that you know before you plan a bot around one. Teams.
+- [The short way](https://docs.scmjs.dev/bots/the-short-way/): A module whose default export has onFrame and no create is written the short way. Its fields: Orders given during a call are collected and go into the game when the call returns.
+- [The interface underneath](https://docs.scmjs.dev/bots/the-interface-underneath/): The short way is built on this interface, and a bot may use it directly: a module whose default export has create is given the plain view and a list of orders, and keeps its own books.
+- [Trust](https://docs.scmjs.dev/bots/trust/): A bot is a script. On the page, each bot runs in a Web Worker of its own, so a slow or broken bot cannot stall or crash the game, and that is the only separation there is:
+- [In the source](https://docs.scmjs.dev/bots/in-the-source/): For developers. The bot interface and the engine are written in the play page's repository, which is not public; this repository holds a copy of the interface's two files for the types…
+
+## Mods
+
+- [Mods](https://docs.scmjs.dev/mods/): A mod read as its makers ship it, kept as a folder of PyMS text and PNG sheets, checked, compared, packed back into the MPQ the launchers load, and played.
+- [Three ways in](https://docs.scmjs.dev/mods/three-ways-in/): A mod can be worked on from the command line, played on the play page, and given to the editor to make maps for.
+- [A mod as a folder](https://docs.scmjs.dev/mods/a-mod-as-a-folder/): scmjs mod unpack writes a mod as a folder like this one: The texts are PyMS's own dialects, so a table exported here reads in PyDAT and the other way round, and the same for PyTBL,…
+- [The commands](https://docs.scmjs.dev/mods/the-commands/): Every scmjs mod command that reads a mod takes it in any of its forms: a folder (a release's, or one mod unpack wrote), an .mpq, a self-executing .exe (MPQDraft's or FireGraft's patcher,…
+- [On the play page](https://docs.scmjs.dev/mods/on-the-play-page/): The play page at scmjs.dev/play runs the game in a browser tab from your own copy of StarCraft, which it asks for the first time:
+- [From a mod folder to a replay](https://docs.scmjs.dev/mods/from-a-mod-folder-to-a-replay/): The whole path, from a mod as its makers ship it to a bot made for it playing you on the play page, and the game's replay played on from a moment.
+- [Working with other tools](https://docs.scmjs.dev/mods/working-with-other-tools/): PyMS. The folder's texts are PyDAT's, PyTBL's, PyICE's, PyAI's and PyLO's own, so a file opens in the PyMS program for it, and one PyMS wrote can replace the one here.
+- [What it does not do yet](https://docs.scmjs.dev/mods/what-it-does-not-do-yet/): The command line keeps and lists plugins (.qdp, .bwl) and never runs them on your computer; a FireGraft file's edits to the game's program are applied only inside the game that the play…
+- [In the source](https://docs.scmjs.dev/mods/in-the-source/): For developers. Reading a mod is a library of its own, and the folder's form, the checks and the commands are in the editor's repository.
+
+## Library
+
+- [Library](https://docs.scmjs.dev/core/): @scm-js/core: the editor's map code as an npm package — open a map, read and change its triggers, strings, units and settings, run Check Map, write it back.
+- [A first script](https://docs.scmjs.dev/core/a-first-script/): Open a map, say what is in it, run Check Map, change the name and write it out: openMapBytes does what File ▸ Open does:
+- [What is in it](https://docs.scmjs.dev/core/what-is-in-it/): The Scenario object is the map: width, height, era (the tileset), strings, units, locations, triggers, briefing, the player tables, the settings tables, the terrain.
+- [How an edit works](https://docs.scmjs.dev/core/how-an-edit-works/): Reading is a plain function call. A change is made in one of the two ways the editor itself uses, or by hand. Read, change, apply.
+- [Triggers as text](https://docs.scmjs.dev/core/triggers-as-text/): triggersToText gives the triggers in the text form the editor's trigger window and the TrigEdit plugin use, and triggersFromText reads it back, so triggers can live in a text file, be…
+- [What it does not do](https://docs.scmjs.dev/core/what-it-does-not-do/): Nothing that needs the game data. Terrain checks (a unit on ground it cannot stand on), building counts, map pictures and the terrain tools need the tilesets and unit tables that only…
+- [Versions](https://docs.scmjs.dev/core/versions/): The library's version is the editor's: @scm-js/core 0.9.0 reads and writes what scmJS 0.9.0 does, and the two are published together.
+- [In the browser](https://docs.scmjs.dev/core/in-the-browser/): The package has no Node.js dependency, so it bundles into a page as it is. openMapBytes takes a Uint8Array, which is what a File gives after arrayBuffer().
+- [In the source](https://docs.scmjs.dev/core/in-the-source/): For developers. The package is built from the editor's own modules, which is how it stays exactly the editor's code.
+
+## Trigger reference
+
+- [Trigger reference](https://docs.scmjs.dev/triggers/): Every trigger condition and action: what it does, its arguments, its text form and where it is stored in the map.
+- [How triggers run](https://docs.scmjs.dev/triggers/how-triggers-run/): A trigger is a list of up to 16 conditions and up to 64 actions, and the players it runs for. When every condition holds, the game carries out the actions in order.
+- [Conditions](https://docs.scmjs.dev/triggers/conditions/): A condition is a test a trigger makes on every pass, unless the trigger is part way through its actions. These are all of them:
+- [Actions](https://docs.scmjs.dev/triggers/actions/): An action is what a trigger does once its conditions hold. These are all of them: Actions are carried out in order, for the player the trigger is running for.
+- [Mission briefing actions](https://docs.scmjs.dev/triggers/mission-briefing-actions/): A mission briefing is the screen before a single-player mission: portraits, text and speech, one briefing per player.
+- [Players and groups](https://docs.scmjs.dev/triggers/players-and-groups/): The sections from here on are reference tables. These are the values a trigger stores for a player. The same 27 values number the owners a trigger can have (one byte each in the record)…
+- [Argument values](https://docs.scmjs.dev/triggers/argument-values/): These are the values the enumerated arguments take, and the number each is stored as. The names in parentheses are the other spellings the text form accepts.
+- [The trigger record](https://docs.scmjs.dev/triggers/the-trigger-record/): Triggers are stored in the map's TRIG section, one 2400-byte record per trigger, in the order of the list. Mission briefings are in MBRF, in the same record with a different set of actions.
+- [EUD](https://docs.scmjs.dev/triggers/eud/): An EUD trigger uses a player or unit value outside the game's tables to reach other parts of the game's memory.
+- [In the source](https://docs.scmjs.dev/triggers/in-the-source/): For developers: where scmJS reads, writes and describes triggers.
+
+## Opening and saving maps
+
+- [Opening and saving maps](https://docs.scmjs.dev/map-files/): What the editor does with a map file: what it preserves, what Save can strip, revisions, protected and built maps.
+- [The archive](https://docs.scmjs.dev/map-files/the-archive/): A .scm or .scx file is an MPQ archive, the container format Blizzard used for its games' data. The scenario is one member of that archive, always named staredit\scenario.chk.
+- [The scenario](https://docs.scmjs.dev/map-files/the-scenario/): The scenario is a flat sequence of sections, each a four-character name, a length and that many bytes of data:
+- [Saving](https://docs.scmjs.dev/map-files/saving/): The Save dialog's What to keep choice decides what goes into the file. None of it changes the map you have open, only the file being written.
+- [Revisions](https://docs.scmjs.dev/map-files/revisions/): The revision is the VER value. It decides which sections the game reads, and so which versions of the game can play the map:
+- [New maps](https://docs.scmjs.dev/map-files/new-maps/): File ▸ New writes a Brood War map with the sections StarEdit writes for one: the x layouts of the settings tables only, and no IVER, SWNM or CRGB, which StarEdit adds when there is…
+- [Replays](https://docs.scmjs.dev/map-files/replays/): A replay (.rep) is not a map, but it carries the map it was played on. With the Aftermath plugin, File ▸ Open Replay… opens that map in a view-only tab, beside the replay viewer.
+- [Protected and damaged maps](https://docs.scmjs.dev/map-files/protected-and-damaged-maps/): A protected map is one written to be played but not edited: sections repeated, resized or given nonsense names, the archive's file list removed, the scenario member renamed or…
+- [Looking at the bytes](https://docs.scmjs.dev/map-files/looking-at-the-bytes/): The Section Explorer plugin, installed from Plugins ▸ Browse Plugins…, is a hex editor over the scenario: every section with what the editor knows about it, its bytes coloured by field,…
+- [In the source](https://docs.scmjs.dev/map-files/in-the-source/): For developers. The archive and the scenario are under src/formats/mpq/ and src/formats/chk/, and the file-level policy is in src/editor/:
+
+## CHK format reference
+
+- [CHK format reference](https://docs.scmjs.dev/chk/): Every section of a scenario file: its byte layout, what a repeat does, whether the game needs it, the values its fields take.
+- [The container](https://docs.scmjs.dev/chk/the-container/): A scenario is a sequence of sections, with no file header. Each section is a four-character name, a 32-bit length, and that many bytes of data:
+- [How the game loads a map](https://docs.scmjs.dev/chk/how-the-game-loads-a-map/): StarCraft reads a map up to three times, and each read uses only the sections it needs: a short read for the map list, a longer one when a game starts, and one more for the briefing.
+- [Protected maps](https://docs.scmjs.dev/chk/protected-maps/): A "protected" map is built so that the game reads it correctly while an editor misreads it or fails to open it.
+- [Sections](https://docs.scmjs.dev/chk/sections/): The sections are listed here in the order StarEdit writes them, and each has an entry below in the same order.
+- [Revisions](https://docs.scmjs.dev/chk/revisions/): The VER value is the file's revision, and it decides which sections the game reads. TYPE goes with it. 1.16.1 accepts the first three values and rejects any other.
+- [How the sections fit together](https://docs.scmjs.dev/chk/how-the-sections-fit-together/): Most sections stand alone, but many numbers in them point into another section, and a few sections decide the size or the meaning of others.
+- [TYPE](https://docs.scmjs.dev/chk/type/): Which game the file is for. It holds RAWS or RAWB, to match VER: see Revisions. Blizzard's StarCraft 1.00 maps have none.
+- [VER](https://docs.scmjs.dev/chk/ver/): The file's revision, which decides which sections the game reads. The values are in Revisions. Layout:
+- [IVER](https://docs.scmjs.dev/chk/iver/): A version stamp older versions of StarEdit wrote. StarEdit leaves it out of the maps it writes now. Layout:
+- [IVE2](https://docs.scmjs.dev/chk/ive2/): StarEdit's version stamp. Layout:
+- [VCOD](https://docs.scmjs.dev/chk/vcod/): A verification table that the game checks when it loads a map, rejecting the map if the check fails. The check covers only the players' types and races.
+- [IOWN](https://docs.scmjs.dev/chk/iown/): StarEdit's own copy of OWNR. The game reads OWNR; StarEdit shows this one. Layout:
+- [OWNR](https://docs.scmjs.dev/chk/ownr/): Who controls each of the 12 player slots: a human, a computer, a rescuable player, a neutral one, or nobody. Players 9 to 12 are normally Neutral or Inactive.
+- [ERA](https://docs.scmjs.dev/chk/era/): The tileset. Brood War uses the low three bits and ignores the rest, so 0xFFFC is Jungle. The original StarCraft rejects any value above 4, the last of its five tilesets.
+- [DIM](https://docs.scmjs.dev/chk/dim/): The map's size in tiles. The sizes of MTXM, TILE, MASK and ISOM follow from it. StarEdit offers sides of 64, 96, 128, 192 and 256 tiles.
+- [SIDE](https://docs.scmjs.dev/chk/side/): Each player's race. In a Use Map Settings game, a player whose race is User Selectable gets the melee starting units of the race they pick, and loses the units the map places for them,…
+- [MTXM](https://docs.scmjs.dev/chk/mtxm/): The terrain the game draws: one 16-bit tile number per tile, including the tiles of placed doodads. Tile (x, y), counting from 0 at the top left, is at byte (y × width + x) × 2.
+- [PUNI](https://docs.scmjs.dev/chk/puni/): Which unit types each player may build. Each player has a byte per unit type, and a second byte that says whether to use the unit type's default instead.
+- [UPGR](https://docs.scmjs.dev/chk/upgr/): How far each player may research each upgrade, and the level they start at, for the 46 upgrades of the original game.
+- [PTEC](https://docs.scmjs.dev/chk/ptec/): Whether each player may research each ability, and whether they start with it, for the 24 abilities of the original game.
+- [UNIT](https://docs.scmjs.dev/chk/unit/): The units placed on the map, 36 bytes each. Start locations are units too, of type 214. A unit record can set the unit's hit points, shields, energy, resources and hangar as percentages…
+- [ISOM](https://docs.scmjs.dev/chk/isom/): The isometric record, which an editor's isometric brush paints with: the lattice of terrain diamonds from which it works out the cliffs and edges between terrain types.
+- [TILE](https://docs.scmjs.dev/chk/tile/): The terrain with the doodads left out: what is under each doodad. An editor uses it to put the ground back when a doodad is removed.
+- [DD2](https://docs.scmjs.dev/chk/dd2/): The doodads placed on the map, as objects an editor can select and remove. The game sees a doodad only as its tiles in MTXM and its sprite in THG2.
+- [THG2](https://docs.scmjs.dev/chk/thg2/): Sprites placed on the map. A pure sprite (flag 0x1000) is a picture drawn where it stands: a tree top, a glow, a doodad's overlay.
+- [MASK](https://docs.scmjs.dev/chk/mask/): Fog of war at the start: which players begin with each tile unexplored. Melee never reads it, and starts every tile unexplored.
+- [STR](https://docs.scmjs.dev/chk/str/): The string table. Every piece of text in the map is here, and other sections refer to it by number: the scenario name and description, force names, location names, custom unit names,…
+- [STRx](https://docs.scmjs.dev/chk/strx/): The string table of StarCraft: Remastered: the same as STR with 32-bit numbers, so the table has no 64 KB limit.
+- [UPRP](https://docs.scmjs.dev/chk/uprp/): The 64 unit properties slots used by the Create Unit with Properties action. A slot is laid out as a UNIT record's properties are, and each field or state is only applied when its bit is…
+- [UPUS](https://docs.scmjs.dev/chk/upus/): Which of the 64 UPRP slots StarEdit considers in use. Layout:
+- [MRGN](https://docs.scmjs.dev/chk/mrgn/): The locations: 64 slots in a StarCraft 1.00 file (VER 59), and 255 in any later one. Slot 64 is Anywhere. Editors keep it as the whole map, but the game uses the box it holds, as for any…
+- [TRIG](https://docs.scmjs.dev/chk/trig/): The triggers, 2400 bytes each, in the order they run. The record is laid out in the trigger reference, which also describes every condition and action.
+- [MBRF](https://docs.scmjs.dev/chk/mbrf/): The mission briefings, in the same 2400-byte record as a trigger, with their own set of actions. Each player keeps only the briefings meant for them:
+- [SPRP](https://docs.scmjs.dev/chk/sprp/): The scenario's name and description, as string numbers. When the name is string 0, a number past the end of the string table, or an empty string, the map list shows the file name in its…
+- [FORC](https://docs.scmjs.dev/chk/forc/): The four forces: which force each of Players 1 to 8 is in, each force's name, and its settings. Players 9 to 12 are in no force.
+- [WAV](https://docs.scmjs.dev/chk/wav/): StarEdit's list of the sounds in the map: the name of each sound file in the archive, as a string number. A Play WAV or Transmission action stores the string number of its sound itself,…
+- [UNIS](https://docs.scmjs.dev/chk/unis/): Unit settings for the original game. For each unit type that does not use the game's own values: hit points, shields, armour, build time, costs, name and weapon damage.
+- [UPGS](https://docs.scmjs.dev/chk/upgs/): Upgrade costs and research times for the 46 upgrades of the original game. Each upgrade has a cost for its first level and an amount added for each level after.
+- [TECS](https://docs.scmjs.dev/chk/tecs/): Ability costs, research times and energy costs for the 24 abilities of the original game. TECx is the Brood War table, and Revisions says which of the two the game reads.
+- [SWNM](https://docs.scmjs.dev/chk/swnm/): The names of the 256 switches, as string numbers. Triggers use the switches' numbers, so the game does not need the names.
+- [COLR](https://docs.scmjs.dev/chk/colr/): The colour of each of Players 1 to 8. StarCraft: Remastered can override it with CRGB. In a VER 59, 63 or 64 file the game does not read the section:
+- [PUPx](https://docs.scmjs.dev/chk/pupx/): UPGR for Brood War: the same tables, for 61 upgrades. The levels players start at in the 15 upgrades Brood War added are set only when Brood War is on.
+- [PTEx](https://docs.scmjs.dev/chk/ptex/): PTEC for Brood War: the same tables, for 44 abilities. Whether players start with the 20 abilities Brood War added is set only when Brood War is on.
+- [UNIx](https://docs.scmjs.dev/chk/unix/): UNIS for Brood War: the same tables, with 130 weapons. Layout: Each column is one value per unit type, so a unit type's values are spread across the section:
+- [UPGx](https://docs.scmjs.dev/chk/upgx/): UPGS for Brood War: the same tables for 61 upgrades, with one unused byte after the first column. Layout:
+- [TECx](https://docs.scmjs.dev/chk/tecx/): TECS for Brood War: the same tables, for 44 abilities. Layout:
+- [CRGB](https://docs.scmjs.dev/chk/crgb/): StarCraft: Remastered's player colours. For each of Players 1 to 8, how its colour is chosen, and three bytes that go with it:
+- [The isometric record explained](https://docs.scmjs.dev/chk/the-isometric-record-explained/): This part explains the ISOM record: how its words describe a lattice of terrain diamonds, what the values mean, and how an editor's isometric brush turns the lattice into tiles.
+- [In the source](https://docs.scmjs.dev/chk/in-the-source/): For developers: where scmJS's code for each part of this reference is.
+
+## Game data
+
+- [Game data](https://docs.scmjs.dev/game-data/): Where the graphics come from, what is kept, Remastered, mods as data sets, and how the pictures are drawn.
+- [Getting the files](https://docs.scmjs.dev/game-data/getting-the-files/): There are three sources: a StarCraft: Remastered installation, a classic StarCraft (1.16) installation, and Blizzard's free map editor download, which carries the whole game's files but…
+- [What is kept](https://docs.scmjs.dev/game-data/what-is-kept/): From either kind of installation, or the download, the editor copies about 930 files it draws with, about 30 MB from the classic archives:
+- [StarCraft: Remastered](https://docs.scmjs.dev/game-data/starcraft-remastered/): A Remastered installation keeps the game in its Data folder as a few large files with an index over them, and the editor reads the files it needs out of that with kascade.
+- [Data sets](https://docs.scmjs.dev/game-data/data-sets/): The editor draws from one set of game files at a time, and a data set names one. The default is the game's own.
+- [Testing a map in the game](https://docs.scmjs.dev/game-data/testing-a-map-in-the-game/): Tools ▸ Test Map needs the installed game rather than a copy of its data. Neither version of StarCraft opens a map handed to it from outside, so the editor writes the map into a scmJS…
+- [Extracting for a source build](https://docs.scmjs.dev/game-data/extracting-for-a-source-build/): A clone has no game data until it is extracted. The script finds the archives on its own or takes them as arguments:
+- [How terrain is drawn](https://docs.scmjs.dev/game-data/how-terrain-is-drawn/): Each tileset is five files. A tile id in the map file leads through them to pixels: Bit 15 of a tile id is not part of the tile.
+- [How units are drawn](https://docs.scmjs.dev/game-data/how-units-are-drawn/): A unit type leads to its picture through four tables: A GRP is a sprite sheet: a set of frames in the tileset's palette, with one frame per facing for anything that turns.
+- [In the source](https://docs.scmjs.dev/game-data/in-the-source/): For developers. The extraction is one module shared by every route, and the drawing is under src/formats/.
+
+## Development
+
+- [Development](https://docs.scmjs.dev/development/): Running from source, the repository layout and conventions, tests, the desktop app, releases and the docs site.
+- [Getting started](https://docs.scmjs.dev/development/getting-started/): You need Node.js 22.18 or newer (the extraction scripts import TypeScript directly through Node's type stripping) and git.
+- [Commands](https://docs.scmjs.dev/development/commands/): npm run build is the type-check: tsc -b covers the app, the scripts and the desktop main process, the command line, the library's entry and the bot types (tsconfig.app.json,…
+- [Repository layout](https://docs.scmjs.dev/development/repository-layout/): What each folder and file at the top of the repository holds:
+- [Conventions](https://docs.scmjs.dev/development/conventions/): These are the rules everything else follows. The design notes in .claude/internals/ give the reasons, and the source comments say more.
+- [The plugin host](https://docs.scmjs.dev/development/the-plugin-host/): plugins.md is written for someone who has the npm package and none of this repository. This is the editor's half:
+- [Tests](https://docs.scmjs.dev/development/tests/): Tests are tests/.test.ts (and any src//.test.ts), run by vitest in Node with no browser. The whole suite takes a few seconds.
+- [Translations](https://docs.scmjs.dev/development/translations/): The editor's own words can be shown in another language; a map's text is never translated. English and Korean ship today, chosen in Preferences ▸ General or following the browser.
+- [Desktop](https://docs.scmjs.dev/development/desktop/): desktop/ is an Electron shell around the same web bundle. main.ts serves dist/ under app://scmjs/, looks for a StarCraft installation and extracts the game data into the app's data…
+- [Releases and hosting](https://docs.scmjs.dev/development/releases-and-hosting/): .github/workflows/build.yml has three channels: The nightly cron exits early when main has not moved since the last nightly.
+- [Docs site and screenshots](https://docs.scmjs.dev/development/docs-site-and-screenshots/): docs.scmjs.dev is built by npm run build:docs. The guides are the sixteen docs/.md files, split at their ## headings into pages, with the ### beneath as each page's contents.
+- [Contributing](https://docs.scmjs.dev/development/contributing/): The rules a pull request is held to — what may not go into git, keeping the documents current, translations, the plugin API, credit for adapted code, and what to run first — are in…
+
+## API reference
+
+- [API reference](https://docs.scmjs.dev/api/): Every call a scmJS plugin can make — plugin API version 1, generated from the editor's own declarations.
+- [api.document](https://docs.scmjs.dev/api/document/): The open map: what it says, and the three ways of writing to it — edit (terrain and objects, one undo entry), update (the tables every dialog's OK writes) and sections (raw bytes). Opening, saving, exporting and closing are here too.
+- [api.settings](https://docs.scmjs.dev/api/settings/): The settings dialogs' tables, read-only; document.update writes them.
+- [api.triggers](https://docs.scmjs.dev/api/triggers/): Reading triggers, and the pure helpers that make them presentable. Writing goes through document.update.
+- [api.terrain](https://docs.scmjs.dev/api/terrain/): Reading the terrain: the tileset's paintable types, the ISOM lattice, flood regions, blend candidates and the symmetry mode. Painting goes through document.edit.
+- [api.tileset](https://docs.scmjs.dev/api/tileset/): The loaded tileset graphics: whether they are there, and the decoded files behind them.
+- [api.selection](https://docs.scmjs.dev/api/selection/): What is selected on each object layer, the marked area, the active layer and the locked ones.
+- [api.clipboard](https://docs.scmjs.dev/api/clipboard/): Cut / Copy / Paste: the clip, its parts, and pasting — what the clipboard layer does.
+- [api.exchange](https://docs.scmjs.dev/api/exchange/): The file formats behind File ▸ Import / Export: .trg and the strings text.
+- [api.palette](https://docs.scmjs.dev/api/palette/): The palettes' current picks — the terrain brush, the unit, sprite and doodad, the fog mode — and the placement options a plugin that places things should honour.
+- [api.names](https://docs.scmjs.dev/api/names/): The names behind the numbers a map stores, so a plugin that shows raw values need not carry the game's tables itself. The per-map ones (string, location, switch, player) read the open scenario and answer a placeholder without one; the rest are the editor's own tables — the same names StarEdit shows.
+- [api.text](https://docs.scmjs.dev/api/text/): StarCraft's   text control codes: what they mean, and what a string looks like drawn.
+- [api.query](https://docs.scmjs.dev/api/query/): Reading the open map: what is under a point, what lies in a rectangle, and the editor's own analyses — Check Map's issues, Tools ▸ Statistics, the Ctrl+F search and the string usage map the String Editor is built on. Everything here is a read: nothing changes the map, and nothing throws without one (an empty list, or null).
+- [api.data](https://docs.scmjs.dev/api/data/): The game's own tables, as the editor decoded them: units.dat and its neighbours. names gives the labels, this gives the numbers — hit points, costs, build times, weapons, flags, the sprite and image each unit draws through. Everything is null until the tables are loaded (load), and stays null when the game data was never extracted.
+- [api.gameData](https://docs.scmjs.dev/api/game-data/): Which set of game files the editor draws from — the game's own or a mod's — and installing, switching and removing sets.
+- [api.consts](https://docs.scmjs.dev/api/consts/): Bit masks, special unit ids and the pixels-per-tile every record is written in.
+- [api.graphics](https://docs.scmjs.dev/api/graphics/): The pictures the viewport draws, for a plugin's own lists and previews: the same cached canvases, so asking for one costs nothing after the first time. Everything is null when the graphics it needs were never extracted — a plugin shows a name instead.
+- [api.view](https://docs.scmjs.dev/api/view/): The map view: where the viewport is looking, how far in, and what it draws over the terrain. A plugin that finds something needs this to show the user where it is.
+- [api.ui](https://docs.scmjs.dev/api/ui/): Everything a plugin puts on the screen: the status line, toasts, dialogs, floating panels, confirm / alert / prompt / progress, a map tool that owns the pointer, a passive overlay drawn over the map, and picking an area or a tile.
+- [api.menu](https://docs.scmjs.dev/api/menu/): Items in the editor's menu bar. A path whose last segment names no submenu makes one.
+- [api.contextMenu](https://docs.scmjs.dev/api/context-menu/): Items in the right-click menus of the map and the terrain palette.
+- [api.hotkeys](https://docs.scmjs.dev/api/hotkeys/): Key combinations, tried before the editor's own, and never while a text field has focus or a dialog is open.
+- [api.commands](https://docs.scmjs.dev/api/commands/): Named things a plugin can do, so a menu item, a hotkey, a context entry and another plugin all reach the same one. menu.add, contextMenu.add and hotkeys.add take a command id in place of a run.
+- [api.services](https://docs.scmjs.dev/api/services/): Live objects one plugin holds out for others to use, found by name and watched for arriving.
+- [api.i18n](https://docs.scmjs.dev/api/i18n/): The plugin's words in the editor's language: its own catalogues, and a t over them.
+- [api.events](https://docs.scmjs.dev/api/events/): Listeners are notifications: they run after the change, in the order the plugins were activated, and cannot veto or reorder one another. A listener that rewrites the map in response (through document.sections) simply raises a fresh "document" event with reason "replace", which every other listener sees in turn.
+- [api.sync](https://docs.scmjs.dev/api/sync/): Editing the map in front together with other editors: every change to it is handed out as an op for the plugin to carry to them, and theirs come back in, in the order a server puts them. The scmjs.dev plugin's shared maps are built on it; the transport, the server and who may join are the plugin's.
+- [api.storage](https://docs.scmjs.dev/api/storage/): A small key-value store of the plugin's own, kept in the browser's local storage under the plugin's id and listed with everything else in Preferences ▸ Storage.
+- [Shared types](https://docs.scmjs.dev/api/types/): The types more than one group of the scmJS plugin API names.
